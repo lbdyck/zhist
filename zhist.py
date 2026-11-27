@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+"exec" "python3" "$0" "$@"
 import argparse
 import os
 import re
@@ -202,6 +203,85 @@ def edit_command_modal(stdscr, initial_cmd):
             cursor += 1
 
 
+def show_help(stdscr):
+    import curses
+
+    lines = [
+        "History list:",
+        "  Up/Down, Page Up/Down   Move through matches",
+        "  Type                    Filter commands",
+        "  Backspace               Remove the last filter character",
+        "  Ctrl+U                  Clear the filter",
+        "  Ctrl+O or F2            Cycle sort order",
+        "  Enter                   Edit the selected command",
+        "  Delete or Ctrl+D        Delete the selected entry",
+        "  Esc or Ctrl+C           Quit",
+        "",
+        "Command editor:",
+        "  Left/Right              Move the cursor",
+        "  Home/Ctrl+A, End/Ctrl+E Move to the start or end",
+        "  Backspace/Delete        Delete a character",
+        "  Ctrl+U                  Clear before the cursor",
+        "  Ctrl+K                  Clear after the cursor",
+        "  Enter                   Run the edited command",
+        "  Esc or Ctrl+C           Return without running it",
+    ]
+    scroll = 0
+
+    while True:
+        height, width = stdscr.getmaxyx()
+        body_height = max(0, height - 2)
+        scroll = min(scroll, max(0, len(lines) - body_height))
+        stdscr.erase()
+
+        header = " HISTORY TUI HELP "
+        stdscr.attron(curses.color_pair(3))
+        stdscr.addnstr(0, 0, header.ljust(max(0, width - 1)), max(0, width - 1))
+        stdscr.attroff(curses.color_pair(3))
+
+        for row, line in enumerate(lines[scroll : scroll + body_height], start=1):
+            if line.endswith(":"):
+                stdscr.attron(curses.color_pair(2))
+                stdscr.addnstr(row, 0, line, max(0, width - 1))
+                stdscr.attroff(curses.color_pair(2))
+            else:
+                stdscr.addnstr(row, 0, line, max(0, width - 1))
+
+        if height > 1:
+            footer = " [Up/Down, PgUp/PgDn] Scroll  [F1/Esc/Enter] Close "
+            stdscr.attron(curses.color_pair(3))
+            stdscr.addnstr(
+                height - 1,
+                0,
+                footer.ljust(max(0, width - 1)),
+                max(0, width - 1),
+            )
+            stdscr.attroff(curses.color_pair(3))
+
+        stdscr.refresh()
+
+        try:
+            key = stdscr.get_wch()
+        except curses.error:
+            continue
+
+        if key in ("\x1b", "\x03", "\n", "\r", curses.KEY_ENTER, curses.KEY_F1):
+            return
+        elif key == curses.KEY_UP:
+            scroll = max(0, scroll - 1)
+        elif key == curses.KEY_DOWN:
+            scroll = min(max(0, len(lines) - body_height), scroll + 1)
+        elif key == curses.KEY_PPAGE:
+            scroll = max(0, scroll - max(1, body_height))
+        elif key == curses.KEY_NPAGE:
+            scroll = min(
+                max(0, len(lines) - body_height),
+                scroll + max(1, body_height),
+            )
+        elif key == curses.KEY_RESIZE:
+            continue
+
+
 def run_tui(stdscr, histfile):
     import curses
 
@@ -270,7 +350,7 @@ def run_tui(stdscr, histfile):
 
         # Footer
         if height > 2:
-            help_bar = " [Enter] Edit & Run  [Ctrl+O/F2] Sort  [Del/Ctrl+D] Delete  [Esc] Quit "
+            help_bar = " [F1] Help  [Enter] Edit & Run  [Ctrl+O/F2] Sort  [Del/Ctrl+D] Delete  [Esc] Quit "
             stdscr.attron(curses.color_pair(3))
             stdscr.addnstr(height - 1, 0, help_bar.ljust(width - 1), width - 1)
             stdscr.attroff(curses.color_pair(3))
@@ -286,6 +366,9 @@ def run_tui(stdscr, histfile):
         # Quit
         if key in ("\x1b", "\x03"):
             return None
+
+        elif key == curses.KEY_F1:
+            show_help(stdscr)
 
         # Open in-TUI editor for selected command
         elif key in ("\n", "\r", curses.KEY_ENTER):

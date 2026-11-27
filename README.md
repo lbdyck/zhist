@@ -30,6 +30,15 @@ On z/OS USS, install the zopen `man-db` package before running `mandb`; it
 provides that command. If installing into a zopen environment, put the page in
 its man1 directory (typically `${ZOPEN_ROOTFS}/usr/local/share/man/man1`) and
 run `mandb` from that environment.
+
+For direct execution on z/OS USS, ensure the installed script is executable
+and tagged as ISO8859-1:
+
+```sh
+chmod 755 /usr/local/bin/zhist
+chtag -tc ISO8859-1 /usr/local/bin/zhist
+```
+
 The manual page belongs in `/usr/local/share/man/man1/` (section 1, user
 commands). Run `mandb` after installing or updating it to refresh the manual
 page database. Then use `zhist` to start the program and `man zhist` to read
@@ -65,6 +74,8 @@ In the history list:
 - **Backspace**: remove the last filter character
 - **Ctrl+U**: clear the filter
 - **Ctrl+O** or **F2**: cycle through Recent, Oldest, Frequency, and A-Z sorting
+- **F1**: open help; scroll with Up/Down or Page Up/Page Down, and close with
+  F1, Esc, or Enter
 - **Enter**: edit the selected command, then press Enter to run it
 - **Delete** or **Ctrl+D**: delete the selected history entry
 - **Esc** or **Ctrl+C**: quit
