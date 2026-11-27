@@ -1,0 +1,88 @@
+# zhist
+
+`zhist.py` is an interactive terminal interface for searching, sorting, editing,
+running, and deleting commands in a shell history file.
+
+Current version: **0.01**
+
+## Requirements
+
+- Python 3
+- A terminal and a Python build with the `curses` module (typically available
+  on Unix-like systems)
+
+The script uses only Python's standard library.
+
+See [zhist.1](zhist.1) for the manual page.
+
+## Installation
+
+From the project directory, install the program and its manual page:
+
+```sh
+sudo install -m 755 zhist.py /usr/local/bin/zhist
+sudo install -d /usr/local/share/man/man1
+sudo install -m 644 zhist.1 /usr/local/share/man/man1/zhist.1
+sudo mandb
+```
+
+On z/OS USS, install the zopen `man-db` package before running `mandb`; it
+provides that command. If installing into a zopen environment, put the page in
+its man1 directory (typically `${ZOPEN_ROOTFS}/usr/local/share/man/man1`) and
+run `mandb` from that environment.
+The manual page belongs in `/usr/local/share/man/man1/` (section 1, user
+commands). Run `mandb` after installing or updating it to refresh the manual
+page database. Then use `zhist` to start the program and `man zhist` to read
+its manual.
+
+## Usage
+
+```sh
+python3 zhist.py
+```
+
+After installation, run `zhist` instead. Use `zhist --version` to display the
+installed version.
+
+By default, the history file is selected in this order:
+
+1. The path passed with `--histfile`
+2. The `HISTFILE` environment variable
+3. `~/.zsh_history` when `SHELL` contains `zsh`; otherwise `~/.bash_history`
+
+For example:
+
+```sh
+python3 zhist.py --histfile ~/.zsh_history
+```
+
+## Controls
+
+In the history list:
+
+- **Up/Down** or **Page Up/Page Down**: move through matches
+- **Type**: filter commands by a case-insensitive substring
+- **Backspace**: remove the last filter character
+- **Ctrl+U**: clear the filter
+- **Ctrl+O** or **F2**: cycle through Recent, Oldest, Frequency, and A-Z sorting
+- **Enter**: edit the selected command, then press Enter to run it
+- **Delete** or **Ctrl+D**: delete the selected history entry
+- **Esc** or **Ctrl+C**: quit
+
+The editor supports Left/Right, Home/Ctrl+A, End/Ctrl+E, Backspace, Delete,
+Ctrl+U (clear before the cursor), and Ctrl+K (clear after the cursor). Press
+Enter to execute the edited command, or Esc/Ctrl+C to return without running it.
+
+## Notes
+
+- Deleting an entry writes the updated contents directly to the selected history
+  file. In Frequency sort, deleting a command removes all of its matching
+  entries.
+- Running a command executes it through the shell specified by `SHELL`, or
+  `/bin/bash` if `SHELL` is unset. Review edited commands before running them.
+- Zsh extended-history timestamps are hidden in the list and preserved when
+  saving entries that were not deleted.
+
+## License
+
+This project is distributed under the [MIT License](LICENSE).

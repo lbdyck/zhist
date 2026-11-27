@@ -1,0 +1,139 @@
+.TH ZHIST 1 "November 2026" "zhist 0.01" "User Commands"
+.SH NAME
+zhist \- interactive terminal browser for shell history
+.SH SYNOPSIS
+.B zhist
+[\fB--histfile\fR \fIFILE\fR] [\fB--version\fR]
+.SH DESCRIPTION
+.B zhist
+opens a terminal interface for searching and sorting shell history entries.
+Select an entry to edit it and run the edited command, or delete an entry
+from the history file.
+.PP
+Commands are filtered as you type using a case-insensitive substring match.
+The available sort orders are Recent, Oldest, Frequency, and A-Z. Zsh
+extended-history timestamps are hidden in the list.
+.SH OPTIONS
+.TP
+.BI "--histfile " FILE
+Read and update
+.IR FILE .
+A leading tilde is expanded. If this option is omitted, the history file is
+selected from the
+.B HISTFILE
+environment variable, then from the shell default described below.
+.TP
+.B -h, --help
+Show command-line help and exit.
+.TP
+.B --version
+Show the version number and exit.
+.SH INSTALLATION
+Install the executable as
+.I /usr/local/bin/zhist
+and the manual page as
+.IR /usr/local/share/man/man1/zhist.1 .
+After installing or updating the manual page, refresh the manual page database
+with
+.BR "sudo mandb" .
+On z/OS USS, install the zopen
+.B man-db
+package before running
+.BR mandb ;
+it provides that command. If installing into a zopen environment, place the
+page in its man1 directory and run
+.B mandb
+from that environment.
+The page can then be viewed with
+.BR "man zhist" .
+.SH HISTORY FILE
+When
+.B --histfile
+and
+.B HISTFILE
+are both unset, zhist uses
+.I ~/.zsh_history
+if the
+.B SHELL
+environment variable contains
+.BR zsh ;
+otherwise it uses
+.IR ~/.bash_history .
+The file is read as UTF-8, replacing invalid byte sequences. If the selected
+file does not exist, zhist starts with an empty history.
+.PP
+Deleting an entry writes the updated history directly to the selected file.
+In Frequency sort, deletion removes all entries with that command. No backup
+is created.
+.SH INTERACTIVE CONTROLS
+.SS History list
+.TP
+.B Up / Down
+Move the selection.
+.TP
+.B Page Up / Page Down
+Move the selection by one screen.
+.TP
+.B Type
+Append characters to the search filter.
+.TP
+.B Backspace
+Remove the last character from the filter.
+.TP
+.B Ctrl+U
+Clear the filter.
+.TP
+.B Ctrl+O / F2
+Cycle through Recent, Oldest, Frequency, and A-Z sorting.
+.TP
+.B Enter
+Open the selected command in the editor.
+.TP
+.B Delete / Ctrl+D
+Delete the selected history entry (or all matching entries in Frequency sort).
+.TP
+.B Esc / Ctrl+C
+Quit.
+.SS Command editor
+.TP
+.B Left / Right
+Move the cursor.
+.TP
+.B Home / Ctrl+A
+Move to the beginning of the command.
+.TP
+.B End / Ctrl+E
+Move to the end of the command.
+.TP
+.B Backspace / Delete
+Delete a character before or at the cursor.
+.TP
+.B Ctrl+U
+Clear the command before the cursor.
+.TP
+.B Ctrl+K
+Clear the command after the cursor.
+.TP
+.B Enter
+Run the edited command.
+.TP
+.B Esc / Ctrl+C
+Return to the history list without running it.
+.SH COMMAND EXECUTION
+An edited command is executed through the shell named by the
+.B SHELL
+environment variable. If
+.B SHELL
+is unset, zhist uses
+.BR /bin/bash .
+Review commands before running them.
+.SH REQUIREMENTS
+Python 3, a terminal, and a Python build that provides the
+.B curses
+module are required. The script uses only the Python standard library.
+.SH EXIT STATUS
+When a command is run, zhist exits with that command's status. Otherwise, it
+exits with status 0 after the interface closes.
+.SH SEE ALSO
+.BR bash (1),
+.BR zsh (1)

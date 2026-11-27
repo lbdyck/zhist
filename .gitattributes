@@ -1,0 +1,8 @@
+# Use POSIX LF line endings, including on z/OS USS.
+* text=auto eol=lf
+
+*.py text eol=lf
+*.md text eol=lf
+*.1 text eol=lf
+LICENSE text eol=lf
+.gitattributes text eol=lf
