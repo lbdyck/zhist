@@ -3,7 +3,7 @@
 `zhist.py` is an interactive terminal interface for searching, sorting, editing,
 running, and deleting commands in a shell history file.
 
-Current version: **0.01**
+Current version: **0.1**
 
 ## Requirements
 
@@ -17,13 +17,31 @@ See [zhist.1](zhist.1) for the manual page.
 
 ## Installation
 
-From the project directory, install the program and its manual page:
+Install from PyPI:
 
 ```sh
-sudo install -m 755 zhist.py /usr/local/bin/zhist
-sudo install -d /usr/local/share/man/man1
-sudo install -m 644 zhist.1 /usr/local/share/man/man1/zhist.1
-sudo mandb
+python3 -m pip install zhist
+```
+
+Then run:
+
+```sh
+zhist
+```
+
+The manual page is installed with the package when supported by the
+installation environment:
+
+```sh
+man zhist
+```
+
+## Installation from source
+
+From the project directory:
+
+```sh
+python3 -m pip install .
 ```
 
 On z/OS USS, install the zopen `man-db` package before running `mandb`; it

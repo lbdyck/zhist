@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zhist"
+version = "0.1"
+description = "Interactive terminal browser for shell history"
+readme = "README.md"
+requires-python = ">=3.8"
+license = "MIT"
+authors = [
+  { name = "Lionel B. Dyck", email = "lbdyck@gmail.com" },
+]
+keywords = ["bash", "curses", "history", "shell", "terminal", "zsh"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Operating System :: POSIX",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.8",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: System :: Shells",
+  "Topic :: Utilities",
+]
+
+[project.urls]
+Homepage = "https://github.com/lbdyck/zhist"
+Repository = "https://github.com/lbdyck/zhist"
+Issues = "https://github.com/lbdyck/zhist/issues"
+
+[project.scripts]
+zhist = "zhist:main"
+
+[tool.setuptools]
+py-modules = ["zhist"]
+
+[tool.setuptools.data-files]
+"share/man/man1" = ["zhist.1"]

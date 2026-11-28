@@ -7,7 +7,7 @@ import subprocess
 import sys
 from collections import Counter
 
-__version__ = "0.01"
+__version__ = "0.1"
 
 # Matches Zsh extended history format: ": 1700000000:0;command"
 ZSH_EXT_RE = re.compile(r"^:\s*\d+:\d+;(.*)$")
