@@ -44,13 +44,23 @@ From the project directory:
 python3 -m pip install .
 ```
 
-On z/OS USS, install the zopen `man-db` package before running `mandb`; it
-provides that command. If installing into a zopen environment, put the page in
-its man1 directory (typically `${ZOPEN_ROOTFS}/usr/local/share/man/man1`) and
-run `mandb` from that environment.
+To install directly without pip:
 
-For direct execution on z/OS USS, ensure the installed script is executable
-and tagged as ISO8859-1:
+```sh
+python3 install.py --prefix /usr/local
+```
+
+The installer copies the executable to `bin/zhist` and the manual page to
+`share/man/man1/zhist.1` under the prefix. The prefix must be absolute; it
+defaults to `$PREFIX` or `/usr/local`.
+
+On z/OS USS, the installer tags installed files as ISO8859-1 when `chtag` is
+available. Install the zopen `man-db` package before running `mandb`; it
+provides that command. If installing into a zopen environment, run `mandb`
+from that environment to refresh its manual page database.
+
+For manual installation on z/OS USS, ensure the executable is executable and
+tagged as ISO8859-1:
 
 ```sh
 chmod 755 /usr/local/bin/zhist
